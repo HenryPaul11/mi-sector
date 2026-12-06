@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation, matchPath } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import RutaProtegida from './components/RutaProtegida'
@@ -18,7 +18,8 @@ function Aplicacion() {
   const location = useLocation()
   const { usuario, puede } = useAuth()
   const creando = location.pathname === '/nuevo' && (!usuario || puede('crear_reporte'))
-  const fondo = creando ? location.state?.fondo || { ...location, pathname: '/reportes' } : location
+  const viendoDetalle = !!matchPath('/reportes/:id', location.pathname)
+  const fondo = creando || viendoDetalle ? location.state?.fondo || { ...location, pathname: '/reportes' } : location
 
   return <>
     <Navbar />
@@ -35,6 +36,7 @@ function Aplicacion() {
       <Route path="*" element={<Contenedor titulo="Página no encontrada"><p>Utiliza la navegación para volver a los reportes de tu comunidad.</p></Contenedor>} />
     </Routes>
     {creando && <RutaProtegida permiso="crear_reporte"><NuevoReporte /></RutaProtegida>}
+    {viendoDetalle && <Routes><Route path="/reportes/:id" element={<DetalleReporte />} /></Routes>}
   </>
 }
 

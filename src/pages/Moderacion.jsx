@@ -1,7 +1,7 @@
 import Icono from '../components/Icono'
 import { useAuth } from '../context/useAuth'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import EnlaceDetalle from '../components/EnlaceDetalle'
 import InsigniaEstado from '../components/InsigniaEstado'
 import FiltroReportes from '../components/FiltroReportes'
 import { reportesService } from '../services/reportesService'
@@ -80,7 +80,7 @@ export default function Moderacion() {
             >
               <span role="cell" data-label="ID">#{r.id}</span>
               <span role="cell" data-label="Título" className={styles.tituloCell}>
-                <Link to={`/reportes/${r.id}`}>{r.titulo}</Link>
+                <EnlaceDetalle reporteId={r.id}>{r.titulo}</EnlaceDetalle>
               </span>
               <span role="cell" data-label="Categoría">{catLabel(r.categoria)}</span>
               <span role="cell" data-label="Zona">{zonaLabel(r.zona)}</span>

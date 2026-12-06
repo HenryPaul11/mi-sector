@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import styles from './Modal.module.css'
 
-export default function Modal({ titulo, children, onCerrar, hayCambios = false, ocupado = false, amplio = false }) {
+export default function Modal({ titulo, children, onCerrar, hayCambios = false, ocupado = false, amplio = false, variante = 'formulario' }) {
   const dialogo = useRef(null)
   const tituloId = useId()
   const [confirmandoSalida, setConfirmandoSalida] = useState(false)
@@ -30,7 +30,7 @@ export default function Modal({ titulo, children, onCerrar, hayCambios = false, 
   }
 
   return (
-    <dialog ref={dialogo} className={`${styles.modal} ${amplio ? styles.amplio : ''}`} aria-labelledby={tituloId}
+    <dialog ref={dialogo} className={`${styles.modal} ${amplio ? styles.amplio : ''} ${styles[variante] || ''}`} aria-labelledby={tituloId}
       onCancel={(event) => { event.preventDefault(); solicitarCierre() }}>
       <header className={styles.encabezado}>
         <h2 id={tituloId} tabIndex={-1}>{titulo}</h2>

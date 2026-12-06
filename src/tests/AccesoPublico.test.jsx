@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest'
-import { render, screen, fireEvent, cleanup } from '@testing-library/react'
+import { render, screen, fireEvent, cleanup, within } from '@testing-library/react'
 import App from '../App'
 
 afterEach(cleanup)
@@ -46,7 +46,7 @@ describe('Consulta pública y rutas con sesión', () => {
     fireEvent.change(screen.getByLabelText('Zona'), { target: { value: 'norte' } })
     expect(screen.getAllByRole('article')).toHaveLength(1)
     fireEvent.click(screen.getByRole('button', { name: /Ver detalle del reporte:/ }))
-    expect(screen.getByRole('heading', { name: 'Luminaria apagada en calle Ibarra' })).toBeInTheDocument()
+    expect(within(screen.getByRole('dialog')).getByRole('heading', { name: 'Luminaria apagada en calle Ibarra' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Validar este reporte/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Cambiar estado' })).not.toBeInTheDocument()
   })

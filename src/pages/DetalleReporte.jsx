@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useNavigate, useLocation, useParams } from 'react-router-dom'
 import InsigniaEstado from '../components/InsigniaEstado'
 import HistorialEstados from '../components/HistorialEstados'
-import Contenedor from '../components/Contenedor'
 import Modal from '../components/Modal'
 import { reportesService } from '../services/reportesService'
 import { useAuth } from '../context/useAuth'
@@ -13,6 +12,8 @@ export default function DetalleReporte() {
   const { id } = useParams()
   const { usuario, puede } = useAuth()
   const location = useLocation()
+  const navigate = useNavigate()
+  const cerrar = () => location.state?.fondo ? navigate(-1) : navigate('/reportes', { replace: true })
   const [, recargar] = useState(0)
   const [imgActiva, setImgActiva] = useState(null)
   const [error, setError] = useState('')
@@ -23,16 +24,16 @@ export default function DetalleReporte() {
     catch (err) { setError(err.message) }
   }
 
-  if (!reporte) return <Contenedor titulo="Reporte no encontrado">
-    <p>El reporte no existe o no está disponible para consulta.</p><Link to="/reportes">Volver a reportes</Link>
-  </Contenedor>
+  if (!reporte) return <Modal titulo="Reporte no encontrado" variante="detalle" onCerrar={cerrar}>
+    <p>El reporte no existe o no está disponible para consulta.</p>
+  </Modal>
 
   const categoria = CATEGORIAS.find((c) => c.id === reporte.categoria)?.label || reporte.categoria
   const zona = ZONAS.find((z) => z.id === reporte.zona)?.label || reporte.zona
   const respaldado = reporte.respaldos?.some((v) => v.usuarioId === usuario?.id)
   const propio = reporte.autorId === usuario?.id
 
-  return <Contenedor titulo={reporte.titulo} acciones={<Link className="boton" to="/reportes">Volver a reportes</Link>}>
+  return <Modal titulo={reporte.titulo} variante="detalle" onCerrar={cerrar}>
     {location.state?.mensaje && <p role="status" className="mensajeExito">{location.state.mensaje}</p>}
     {error && <p role="alert" className="mensajeError">{error}</p>}
     <div className={styles.distribucion}>
@@ -79,5 +80,5 @@ export default function DetalleReporte() {
     {imgActiva && <Modal titulo="Imagen ampliada" amplio onCerrar={() => setImgActiva(null)}>
       <img className={styles.imagenAmpliada} src={imgActiva} alt="Evidencia ampliada" />
     </Modal>}
-  </Contenedor>
+  </Modal>
 }

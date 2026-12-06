@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import EnlaceDetalle from './EnlaceDetalle'
 import InsigniaEstado from './InsigniaEstado'
 import { CATEGORIAS, ZONAS } from '../data/reportes'
 import styles from './SugerenciaDuplicados.module.css'
@@ -11,7 +11,7 @@ export default function SugerenciaDuplicados({ similares = [], onConfirmar, onCa
         {similares.map((r) => <li key={r.id} className={styles.item}>
           <div className={styles.itemHeader}><strong className={styles.itemTitulo}>{r.titulo}</strong><InsigniaEstado estado={r.estado} /></div>
           <span className={styles.itemMeta}>{CATEGORIAS.find((c) => c.id === r.categoria)?.label} · {r.direccion || ZONAS.find((z) => z.id === r.zona)?.label}</span>
-          <Link className={styles.btnVerExistente} to={`/reportes/${r.id}`}>Ver este reporte</Link>
+          <EnlaceDetalle className={styles.btnVerExistente} reporteId={r.id}>Ver este reporte</EnlaceDetalle>
         </li>)}
       </ul>
       <div className="acciones">

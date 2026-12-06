@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import EnlaceDetalle from '../components/EnlaceDetalle'
 import TarjetaIncidencia from '../components/TarjetaIncidencia'
 import TarjetaEstadistica from '../components/TarjetaEstadistica'
 import InsigniaEstado from '../components/InsigniaEstado'
@@ -110,7 +111,7 @@ export default function Inicio() {
       <h2 id="mi-seguimiento" className={styles.seccionTitulo}>Mi seguimiento reciente</h2>
       {resumen.seguimiento.length === 0 ? <p>Aún no has creado reportes. Puedes crear el primero desde la navegación.</p> :
         <ul className={styles.listaSeguimiento}>{resumen.seguimiento.map((reporte) => <li key={reporte.id}>
-          <div><Link to={`/reportes/${reporte.id}`}>{reporte.titulo}</Link><p>{reporte.direccion || 'Sin referencia de ubicación'}</p></div>
+          <div><EnlaceDetalle reporteId={reporte.id}>{reporte.titulo}</EnlaceDetalle><p>{reporte.direccion || 'Sin referencia de ubicación'}</p></div>
           <InsigniaEstado estado={reporte.estado} />
         </li>)}</ul>}
     </section>}

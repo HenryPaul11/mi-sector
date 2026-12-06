@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { CATEGORIAS, ZONAS } from '../data/reportes'
 import { reportesService } from '../services/reportesService'
@@ -9,6 +9,7 @@ import styles from './TarjetaIncidencia.module.css'
 
 export default function TarjetaIncidencia({ reporte, onValidar, onEliminar, onEditar, compacta = false }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const { usuario, puede } = useAuth()
   const [imagenFallida, setImagenFallida] = useState(null)
   const categoria = CATEGORIAS.find((c) => c.id === reporte.categoria)?.label || reporte.categoria
@@ -39,7 +40,7 @@ export default function TarjetaIncidencia({ reporte, onValidar, onEliminar, onEd
           <time dateTime={reporte.fecha}>{reporte.fecha}</time>
         </div>
         <div className={styles.acciones}>
-          <button className={styles.btnDetalle} onClick={() => navigate(`/reportes/${reporte.id}`)} aria-label={`Ver detalle del reporte: ${reporte.titulo}`}>Ver detalle</button>
+          <button className={styles.btnDetalle} onClick={() => navigate(`/reportes/${reporte.id}`, { state: { fondo: location } })} aria-label={`Ver detalle del reporte: ${reporte.titulo}`}>Ver detalle</button>
           {!compacta && puede('validar_reporte') && onValidar && <button className={styles.btnValidar}
             disabled={propio || respaldado || reporte.oculto} onClick={() => onValidar(reporte.id)}
             aria-label={`Validar reporte: ${reporte.titulo}`} title={propio ? 'No puedes respaldar tu propio reporte.' : undefined}>

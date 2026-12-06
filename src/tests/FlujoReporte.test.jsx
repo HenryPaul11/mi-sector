@@ -55,9 +55,10 @@ describe('Creación en un modal', () => {
     const antes = reportesService.listar().length
     fireEvent.click(screen.getByRole('button', { name: 'Crear reporte' }))
     expect(reportesService.listar()).toHaveLength(antes + 1)
-    expect(screen.getByRole('heading', { name: 'Incidencia de prueba en mi barrio' })).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Reporte publicado correctamente.')
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(within(screen.getByRole('dialog')).getByRole('heading', { name: 'Incidencia de prueba en mi barrio' })).toBeInTheDocument()
+    expect(within(screen.getByRole('dialog')).getByRole('status')).toHaveTextContent('Reporte publicado correctamente.')
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar diálogo' }))
     expect(document.body.style.overflow).toBe('')
   })
 })
