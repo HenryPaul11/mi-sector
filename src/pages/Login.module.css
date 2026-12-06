@@ -34,7 +34,7 @@
 .subtitulo {
   text-align: center;
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: #526477;
   margin: 0 0 1.75rem;
 }
 
@@ -105,7 +105,7 @@
 .cuentas p {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: #526477;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0 0 0.5rem;
@@ -115,10 +115,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   padding: 0.3rem 0;
   font-size: 0.8rem;
   border-bottom: 1px dashed #f1f5f9;
 }
+
+.cuenta small { flex-basis: 100%; color: #475569; font-size: .75rem; line-height: 1.4; padding-bottom: 7px; }
 
 .rolBadge {
   display: inline-block;

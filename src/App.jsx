@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import RutaProtegida from './components/RutaProtegida'
@@ -11,41 +11,33 @@ import MisReportes from './pages/MisReportes'
 import Moderacion from './pages/Moderacion'
 import Estadisticas from './pages/Estadisticas'
 import Auditoria from './pages/Auditoria'
+import Contenedor from './components/Contenedor'
+import { useAuth } from './context/useAuth'
+
+function Aplicacion() {
+  const location = useLocation()
+  const { usuario, puede } = useAuth()
+  const creando = location.pathname === '/nuevo' && (!usuario || puede('crear_reporte'))
+  const fondo = creando ? location.state?.fondo || { ...location, pathname: '/reportes' } : location
+
+  return <>
+    <Navbar />
+    <Routes location={fondo}>
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<Inicio />} />
+      <Route path="/reportes" element={<ListaReportes />} />
+      <Route path="/reportes/:id" element={<DetalleReporte />} />
+      <Route path="/nuevo" element={<RutaProtegida permiso="crear_reporte"><NuevoReporte /></RutaProtegida>} />
+      <Route path="/mis-reportes" element={<RutaProtegida permiso="ver_mis_reportes"><MisReportes /></RutaProtegida>} />
+      <Route path="/moderacion" element={<RutaProtegida permiso="moderar"><Moderacion /></RutaProtegida>} />
+      <Route path="/auditoria" element={<RutaProtegida permiso="ver_auditoria"><Auditoria /></RutaProtegida>} />
+      <Route path="/estadisticas" element={<RutaProtegida permiso="ver_estadisticas"><Estadisticas /></RutaProtegida>} />
+      <Route path="*" element={<Contenedor titulo="Página no encontrada"><p>Utiliza la navegación para volver a los reportes de tu comunidad.</p></Contenedor>} />
+    </Routes>
+    {creando && <RutaProtegida permiso="crear_reporte"><NuevoReporte /></RutaProtegida>}
+  </>
+}
 
 export default function App() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Navbar />
-        <Routes>
-          {/* Consulta pública */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/" element={<Inicio />} />
-          <Route path="/reportes" element={<ListaReportes />} />
-          <Route path="/reportes/:id" element={<DetalleReporte />} />
-
-          {/* Requieren sesión */}
-          <Route path="/nuevo" element={
-            <RutaProtegida permiso="crear_reporte"><NuevoReporte /></RutaProtegida>
-          } />
-          <Route path="/mis-reportes" element={
-            <RutaProtegida permiso="ver_mis_reportes"><MisReportes /></RutaProtegida>
-          } />
-
-          {/* Solo moderador / admin */}
-          <Route path="/moderacion" element={
-            <RutaProtegida permiso="moderar"><Moderacion /></RutaProtegida>
-          } />
-
-          {/* Solo admin */}
-          <Route path="/auditoria" element={
-            <RutaProtegida permiso="ver_auditoria"><Auditoria /></RutaProtegida>
-          } />
-          <Route path="/estadisticas" element={
-            <RutaProtegida permiso="ver_estadisticas"><Estadisticas /></RutaProtegida>
-          } />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
-  )
+  return <AuthProvider><BrowserRouter basename={import.meta.env.BASE_URL}><Aplicacion /></BrowserRouter></AuthProvider>
 }

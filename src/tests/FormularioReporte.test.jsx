@@ -49,6 +49,7 @@ describe('FormularioReporte - validaciones', () => {
       descripcion: 'Descripción con más de diez chars.',
       categoria: 'baches',
       zona: 'norte',
+      direccion: '',
       evidencias: [],
     })
   })

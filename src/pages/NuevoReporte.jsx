@@ -1,82 +1,56 @@
-import Icono from '../components/Icono'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import FormularioReporte from '../components/FormularioReporte'
 import SugerenciaDuplicados from '../components/SugerenciaDuplicados'
+import Modal from '../components/Modal'
 import { reportesService } from '../services/reportesService'
-import { useAuth } from '../context/AuthContext'
-import styles from './NuevoReporte.module.css'
+import { useAuth } from '../context/useAuth'
 
 export default function NuevoReporte() {
   const { usuario } = useAuth()
-  const [estado, setEstado] = useState(null)   // null | 'confirmando' | 'exito' | 'error'
-  const [mensaje, setMensaje] = useState('')
-  const [cargando, setCargando] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
   const [datosPendientes, setDatosPendientes] = useState(null)
+  const [similares, setSimilares] = useState([])
+  const [confirmando, setConfirmando] = useState(false)
+  const [hayCambios, setHayCambios] = useState(false)
+  const [error, setError] = useState('')
+  const [cargando, setCargando] = useState(false)
 
-  // RF05 - Primero verificar similares, luego confirmar
-  const handleSubmit = (datos) => {
-    setDatosPendientes(datos)
-    setEstado('confirmando')
+  const cerrar = () => {
+    if (location.state?.fondo) navigate(-1)
+    else navigate('/reportes', { replace: true })
   }
-
-  const confirmarCreacion = () => {
-    if (!datosPendientes) return
+  const crear = (datos) => {
+    if (cargando) return
     setCargando(true)
     try {
-      const nuevo = reportesService.crear({
-        ...datosPendientes,
-        autor: usuario?.nombre || 'Anónimo',
-        autorId: usuario?.id,
-      })
-      setEstado('exito')
-      setMensaje(`¡Reporte creado con éxito! ID asignado: #${nuevo.id}`)
-      setDatosPendientes(null)
+      const nuevo = reportesService.crear({ ...datos, autor: usuario.nombre, autorId: usuario.id })
+      navigate(`/reportes/${nuevo.id}`, { replace: true, state: { mensaje: 'Reporte publicado correctamente.' } })
     } catch (err) {
-      setEstado('error')
-      setMensaje(err.message)
-    } finally {
-      setCargando(false)
-    }
+      setError(err.message)
+      setConfirmando(false)
+    } finally { setCargando(false) }
   }
-
-  const cancelarConfirmacion = () => {
-    setEstado(null)
+  const preparar = (datos) => {
+    setError('')
+    const encontrados = reportesService.sugerirSimilares(datos)
+    if (encontrados.length === 0) { crear(datos); return }
+    setDatosPendientes(datos)
+    setSimilares(encontrados)
+    setConfirmando(true)
   }
 
   return (
-    <main className={styles.page}>
-      <h1 className={styles.titulo}>Crear nuevo reporte</h1>
-      <p className={styles.subtitulo}>
-        Completa el formulario para registrar una incidencia en tu sector.
-      </p>
-
-      <div className={styles.card}>
-        <FormularioReporte onSubmit={handleSubmit} cargando={cargando} />
+    <Modal titulo={confirmando ? 'Revisar posibles duplicados' : 'Crear nuevo reporte'} amplio
+      onCerrar={cerrar} hayCambios={hayCambios} ocupado={cargando}>
+      {error && <p className="mensajeError" role="alert">{error}</p>}
+      <div hidden={confirmando}>
+        <p>Describe el problema y adjunta evidencia para que tu comunidad pueda darle seguimiento.</p>
+        <FormularioReporte onSubmit={preparar} cargando={cargando} onCambios={() => setHayCambios(true)} />
       </div>
-
-      {estado === 'exito' && (
-        <div className={`${styles.alerta} ${styles.exito}`} role="status" aria-live="polite">
-          <Icono nombre="exito" /> {mensaje}{' '}
-          <Link to="/reportes">Ver todos los reportes</Link>
-        </div>
-      )}
-      {estado === 'error' && (
-        <div className={`${styles.alerta} ${styles.error}`} role="alert">
-          <Icono nombre="error" /> {mensaje}
-        </div>
-      )}
-
-      {/* RF05 - Modal de sugerencia de duplicados */}
-      {estado === 'confirmando' && datosPendientes && (
-        <SugerenciaDuplicados
-          categoria={datosPendientes.categoria}
-          zona={datosPendientes.zona}
-          titulo={datosPendientes.titulo}
-          onConfirmar={confirmarCreacion}
-          onCancelar={cancelarConfirmacion}
-        />
-      )}
-    </main>
+      {confirmando && <SugerenciaDuplicados similares={similares} onConfirmar={() => crear(datosPendientes)}
+        onCancelar={() => setConfirmando(false)} cargando={cargando} />}
+    </Modal>
   )
 }

@@ -1,4 +1,6 @@
-import { createContext, useContext, useState } from 'react'
+import { useState } from 'react'
+import { tienePermiso } from '../data/roles'
+import { AuthContext } from './useAuth'
 
 // Usuarios simulados con roles
 const USUARIOS = [
@@ -7,8 +9,6 @@ const USUARIOS = [
   { id: 3, nombre: 'Gest. Morales',   email: 'gestor@misector.com',     password: '123456', rol: 'gestor'     },
   { id: 4, nombre: 'Admin. Sistema',  email: 'admin@misector.com',      password: '123456', rol: 'admin'      },
 ]
-
-const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null)
@@ -22,8 +22,8 @@ export function AuthProvider({ children }) {
       setError('Correo o contraseña incorrectos.')
       return false
     }
-    const { password: _pw, ...seguro } = found
-    setUsuario(seguro)
+    const { id, nombre, email: correo, rol } = found
+    setUsuario({ id, nombre, email: correo, rol })
     setError('')
     return true
   }
@@ -31,14 +31,7 @@ export function AuthProvider({ children }) {
   const logout = () => setUsuario(null)
 
   const puede = (accion) => {
-    if (!usuario) return false
-    const permisos = {
-      ciudadano:  ['crear_reporte', 'validar_reporte', 'ver_mis_reportes'],
-      moderador:  ['validar_reporte', 'fusionar_reportes', 'ocultar_reportes', 'moderar'],
-      gestor:     ['validar_reporte', 'cambiar_estado', 'ver_auditoria'],
-      admin:      ['validar_reporte', 'cambiar_estado', 'fusionar_reportes', 'ocultar_reportes', 'moderar', 'ver_estadisticas', 'ver_auditoria', 'admin'],
-    }
-    return permisos[usuario.rol]?.includes(accion) ?? false
+    return tienePermiso(usuario, accion)
   }
 
   return (
@@ -47,5 +40,3 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   )
 }
-
-export const useAuth = () => useContext(AuthContext)

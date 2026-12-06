@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { reportesService } from '../services/reportesService'
 import styles from './Auditoria.module.css'
+import Contenedor from '../components/Contenedor'
 
 const ACCIONES = { ocultar: 'Ocultar reporte', mostrar: 'Mostrar reporte' }
 const fechaLocal = new Intl.DateTimeFormat('es-EC', {
@@ -17,7 +18,7 @@ export default function Auditoria() {
   })
 
   return (
-    <main id="contenido-principal" className={styles.page}>
+    <Contenedor>
       <h1>Auditoría de moderación</h1>
       <p className={styles.descripcion}>Consulta quién ocultó o volvió a mostrar un reporte y cómo cambió su visibilidad. Horarios de Ecuador (UTC−5).</p>
       <div className={styles.filtros}>
@@ -54,6 +55,6 @@ export default function Auditoria() {
           </table>
         </div>
       )}
-    </main>
+    </Contenedor>
   )
 }

@@ -1,19 +1,14 @@
 import Icono from './Icono'
 import { startTransition } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { NavLink, useNavigate, useLocation } from 'react-router-dom'
+import { ROLES } from '../data/roles'
+import { useAuth } from '../context/useAuth'
 import styles from './Navbar.module.css'
-
-const ROL_ETIQUETAS = {
-  ciudadano: { label: 'Ciudadano', color: '#6366f1' },
-  moderador: { label: 'Moderador', color: '#f59e0b' },
-  gestor:    { label: 'Gestor',    color: '#3b82f6' },
-  admin:     { label: 'Admin',     color: '#ef4444' },
-}
 
 export default function Navbar() {
   const { usuario, logout, puede } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const handleLogout = () => {
     startTransition(() => {
@@ -42,7 +37,7 @@ export default function Navbar() {
               </NavLink>
             </li>
             {(!usuario || puede('crear_reporte')) && <li>
-              <NavLink to="/nuevo" className={({ isActive }) => isActive ? styles.linkActive : styles.link}>
+              <NavLink to="/nuevo" state={{ fondo: location }} className={({ isActive }) => isActive ? styles.linkActive : styles.link}>
                 Crear reporte
               </NavLink>
             </li>}
@@ -80,10 +75,10 @@ export default function Navbar() {
           <>
             <span
               className={styles.rolBadge}
-              style={{ background: ROL_ETIQUETAS[usuario.rol]?.color }}
-              aria-label={`Rol: ${ROL_ETIQUETAS[usuario.rol]?.label}`}
+              style={{ background: ROLES[usuario.rol]?.color }}
+              aria-label={`Rol: ${ROLES[usuario.rol]?.nombre}`}
             >
-              {ROL_ETIQUETAS[usuario.rol]?.label}
+              {ROLES[usuario.rol]?.nombre}
             </span>
             <span className={styles.nombreUsuario}>{usuario.nombre}</span>
             <button className={styles.btnLogout} onClick={handleLogout} aria-label="Cerrar sesión">

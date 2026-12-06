@@ -1,0 +1,7 @@
+.tarjeta { position: relative; min-width: 0; padding: 14px 16px; background: #fff; border: 1px solid #d9e2ea; border-radius: 10px; }
+.tarjeta dl { margin: 0; padding-right: 30px; }
+.tarjeta dt { font-size: .8rem; font-weight: 600; color: #475569; line-height: 1.4; }
+.tarjeta dd { margin: 7px 0 0; font-size: 1.75rem; font-weight: 750; color: #173a58; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tarjeta p { margin: 7px 0 0; font-size: .73rem; color: #526477; line-height: 1.4; }
+.icono { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 28px; height: 28px; color: var(--acento, #173a58); background: #f1f5f9; border-radius: 7px; font-size: 1rem; }
+@media (max-width: 480px) { .tarjeta { padding: 12px; } .tarjeta dl { padding-right: 22px; } .icono { right: 10px; top: 10px; width: 23px; height: 23px; } .tarjeta dd { font-size: 1.5rem; } }

@@ -103,13 +103,13 @@
 .btnOcultar { background: #fee2e2; color: #b91c1c; }
 .btnMostrar { background: #dcfce7; color: #15803d; }
 
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
   .thead { display: none; }
   .tr {
     grid-template-columns: 1fr 1fr;
     padding: 0.75rem;
   }
-  .tr span::before {
+  .tr > span::before {
     content: attr(data-label) ': ';
     font-weight: 700;
     color: #94a3b8;

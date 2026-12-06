@@ -29,6 +29,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, dd { overflow-wrap: anywhere; }
+.acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.acciones button, .boton { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 14px; background: #fff; color: #173a58; font-weight: 600; text-decoration: none; }
+.acciones .botonPrincipal, .botonPrincipal { background: #173a58; color: #fff; border-color: #173a58; }
+.acciones .botonPeligro { color: #991b1b; background: #fef2f2; border-color: #fecaca; }
+.mensajeError { color: #991b1b; padding: 12px; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; }
+.mensajeExito { color: #166534; padding: 12px; border: 1px solid #bbf7d0; border-radius: 8px; background: #f0fdf4; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
 a {
   color: #2563eb;
 }

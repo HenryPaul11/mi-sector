@@ -1,20 +1,39 @@
-<<<<<<< HEAD
-# React + Vite
+# MiSector
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA de reportes ciudadanos para el segundo parcial. Utiliza React, Vite y datos simulados en memoria, sin API ni base de datos real. Los cambios se reinician al recargar la página.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Usar Node.js 22.22.2 (ver `.node-version`).
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+npm test
+npm run lint
+npm run build
+npm run preview
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Alcance y ruta
 
-## Expanding the ESLint configuration
+La [ruta de implementación](docs/RUTA_IMPLEMENTACION.md) registra los cuatro roles acordados, los criterios de interfaz, las etapas y sus pendientes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# mi-sector
->>>>>>> eaf8ee1969d6a57c8ed1d7a4d7d755f4169bf1c8
+Las cuentas de demostración usan la contraseña `123456`:
+
+| Cuenta | Responsabilidad |
+| --- | --- |
+| ciudadano@misector.com | Crear reportes y respaldar incidencias ajenas |
+| moderador@misector.com | Calidad del contenido, clasificación y duplicados |
+| gestor@misector.com | Atención y seguimiento de incidencias |
+| admin@misector.com | Configuración y supervisión |
+
+Las descripciones de responsabilidades expresan el alcance: consultar la ruta para distinguir las funciones terminadas de las pendientes. Los permisos del navegador son una simulación y deberán verificarse en el servidor en el tercer parcial.
+
+## Despliegue
+
+GitHub Actions ejecuta pruebas, lint y build. La ruta base se obtiene del nombre del repositorio mediante `VITE_BASE_PATH`. En desarrollo y compilaciones locales, la base es `/`.
+
+Se genera `dist/404.html` para que GitHub Pages pueda cargar la SPA desde una ruta interna. GitHub Pages devuelve estado HTTP 404 para esas entradas directas, aunque la aplicación puede resolver la ruta; un hosting con reescritura SPA permite devolver HTTP 200.
+
+Para alojar en otro subdirectorio, establecer `VITE_BASE_PATH` con barras inicial y final al compilar.

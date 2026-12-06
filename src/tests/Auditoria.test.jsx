@@ -76,9 +76,9 @@ describe('Auditoría de moderación', () => {
   })
 
   it('conserva el título y responsable aunque se elimine el reporte', () => {
-    const reporte = reportesService.crear({ titulo: 'Reporte para auditoría', descripcion: 'Descripción para comprobar el historial.', categoria: 'baches', zona: 'norte' })
-    reportesService.ocultar(reporte.id, { id: 4, nombre: 'Admin. Sistema', rol: 'admin' })
-    reportesService.eliminar(reporte.id)
-    expect(reportesService.auditoria()[0]).toMatchObject({ reporteId: reporte.id, reporteTitulo: reporte.titulo, responsableRol: 'admin', accion: 'ocultar' })
+    const reporte = reportesService.crear({ titulo: 'Reporte para auditoría', descripcion: 'Descripción para comprobar el historial.', categoria: 'baches', zona: 'norte', autorId: 99, autor: 'Autor de prueba' })
+    reportesService.ocultar(reporte.id, { id: 2, nombre: 'Mod. García', rol: 'moderador' })
+    reportesService.eliminar(reporte.id, { id: 99, rol: 'ciudadano' })
+    expect(reportesService.auditoria()[0]).toMatchObject({ reporteId: reporte.id, reporteTitulo: reporte.titulo, responsableRol: 'moderador', accion: 'ocultar' })
   })
 })

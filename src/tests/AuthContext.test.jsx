@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { AuthProvider, useAuth } from '../context/AuthContext'
+import { AuthProvider } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 
 // Componente auxiliar para probar el contexto
 function PruebaAuth() {
@@ -48,10 +49,10 @@ describe('AuthContext', () => {
     expect(screen.getByTestId('perm-moderar').textContent).toBe('true')
   })
 
-  it('admin puede moderar pero no crear reportes ciudadanos', () => {
+  it('admin no hereda las acciones operativas ni crea reportes ciudadanos', () => {
     renderConProvider()
     fireEvent.click(screen.getByText('Login admin'))
-    expect(screen.getByTestId('perm-moderar').textContent).toBe('true')
+    expect(screen.getByTestId('perm-moderar').textContent).toBe('false')
     expect(screen.getByTestId('perm-crear').textContent).toBe('false')
   })
 

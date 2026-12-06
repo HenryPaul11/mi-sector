@@ -1,58 +1,44 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import TarjetaIncidencia from '../components/TarjetaIncidencia'
+import Contenedor from '../components/Contenedor'
+import RejillaReportes from '../components/RejillaReportes'
+import Modal from '../components/Modal'
 import { reportesService } from '../services/reportesService'
-import { useAuth } from '../context/AuthContext'
-import styles from './MisReportes.module.css'
+import { useAuth } from '../context/useAuth'
 
-// RF11 - Listado de reportes propios del usuario
 export default function MisReportes() {
   const { usuario } = useAuth()
-  const [reportes, setReportes] = useState([])
+  const location = useLocation()
+  const [pendiente, setPendiente] = useState(null)
+  const [vista, setVista] = useState('propios')
+  const [, actualizar] = useState(0)
+  const [error, setError] = useState('')
+  const reportes = vista === 'propios'
+    ? reportesService.listarTodos().filter((r) => r.autorId === usuario.id)
+    : reportesService.listar().filter((r) => r.respaldos?.some((v) => v.usuarioId === usuario.id))
 
-  const cargar = () => {
-    const todos = reportesService.listarTodos()
-    setReportes(todos.filter((r) => r.autorId === usuario?.id))
-  }
-
-  useEffect(() => { cargar() }, [usuario])
-
-  const handleEliminar = (id) => {
-    if (window.confirm('¿Eliminar este reporte?')) {
-      reportesService.eliminar(id)
-      cargar()
-    }
-  }
-
-  const handleValidar = (id) => {
-    reportesService.validar(id)
-    cargar()
+  const eliminar = () => {
+    try { reportesService.eliminar(pendiente, usuario); setPendiente(null); actualizar((n) => n + 1); setError('') }
+    catch (err) { setError(err.message) }
   }
 
   return (
-    <main className={styles.page}>
-      <h1 className={styles.titulo}>Mis reportes</h1>
-      <p className={styles.sub}>
-        Reportes creados por <strong>{usuario?.nombre}</strong>.
-      </p>
-
-      {reportes.length === 0 ? (
-        <div className={styles.vacio}>
-          <p>Aún no tienes reportes creados.</p>
-          <Link to="/nuevo">Crear tu primer reporte →</Link>
-        </div>
-      ) : (
-        <div className={styles.grid}>
-          {reportes.map((r) => (
-            <TarjetaIncidencia
-              key={r.id}
-              reporte={r}
-              onValidar={handleValidar}
-              onEliminar={handleEliminar}
-            />
-          ))}
-        </div>
-      )}
-    </main>
+    <Contenedor titulo="Mis reportes" descripcion={`Participación de ${usuario.nombre} en su comunidad.`}
+      acciones={<Link className="boton botonPrincipal" to="/nuevo" state={{ fondo: location }}>Crear reporte</Link>}>
+      <div className="acciones" aria-label="Tipo de participación">
+        <button type="button" aria-pressed={vista === 'propios'} onClick={() => setVista('propios')}>Mis reportes</button>
+        <button type="button" aria-pressed={vista === 'respaldados'} onClick={() => setVista('respaldados')}>Mis respaldos</button>
+      </div>
+      {error && <p className="mensajeError" role="alert">{error}</p>}
+      {reportes.length === 0 ? <p>{vista === 'propios' ? 'Aún no tienes reportes creados.' : 'Todavía no has respaldado reportes de tu comunidad.'}</p> :
+        <RejillaReportes etiqueta={vista === 'propios' ? 'Reportes propios' : 'Reportes respaldados'}>{reportes.map((r) =>
+          <TarjetaIncidencia key={r.id} reporte={r} onEliminar={vista === 'propios' && r.estado === 'recibido' ? setPendiente : undefined} />)}</RejillaReportes>}
+      {pendiente && <Modal titulo="Eliminar reporte" onCerrar={() => setPendiente(null)}>
+        {error && <p role="alert" className="mensajeError">{error}</p>}
+        <p>¿Eliminar este reporte? Esta acción no se puede deshacer.</p>
+        <div className="acciones"><button onClick={() => setPendiente(null)}>Conservar reporte</button><button className="botonPeligro" onClick={eliminar}>Eliminar definitivamente</button></div>
+      </Modal>}
+    </Contenedor>
   )
 }

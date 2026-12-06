@@ -1,7 +1,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: 0.9rem;
 }
 
 .campo {
@@ -59,7 +59,7 @@ textarea.inputError {
 
 .error {
   font-size: 0.78rem;
-  color: #ef4444;
+  color: #b91c1c;
   font-weight: 500;
 }
 
@@ -69,7 +69,7 @@ textarea.inputError {
 
 .nota {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #526477;
   margin: 0;
 }
 

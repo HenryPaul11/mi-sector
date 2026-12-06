@@ -1,23 +1,23 @@
 import Icono from '../components/Icono'
-import { useAuth } from '../context/AuthContext'
-import { useState, useEffect } from 'react'
+import { useAuth } from '../context/useAuth'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import InsigniaEstado from '../components/InsigniaEstado'
 import FiltroReportes from '../components/FiltroReportes'
 import { reportesService } from '../services/reportesService'
 import { CATEGORIAS, ZONAS } from '../data/reportes'
 import styles from './Moderacion.module.css'
+import Contenedor from '../components/Contenedor'
 
 const FILTROS_INICIALES = { categoria: '', estado: '', zona: '', busqueda: '' }
 
 // RF10 - Moderadores: ocultar/mostrar reportes con filtros (RNF05)
 export default function Moderacion() {
   const { usuario } = useAuth()
-  const [todos, setTodos] = useState([])
+  const [todos, setTodos] = useState(() => reportesService.listarTodos())
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
 
   const cargar = () => setTodos(reportesService.listarTodos())
-  useEffect(() => { cargar() }, [])
 
   const toggleOcultar = (r) => {
     if (r.oculto) reportesService.mostrar(r.id, usuario)
@@ -41,7 +41,7 @@ export default function Moderacion() {
   const zonaLabel = (id) => ZONAS.find((z) => z.id === id)?.label || id
 
   return (
-    <main className={styles.page}>
+    <Contenedor>
       <h1 className={styles.titulo}>Panel de moderación</h1>
       <p className={styles.sub}>
         Gestiona la visibilidad de los reportes. Los reportes ocultos no aparecen en la lista pública.
@@ -104,6 +104,6 @@ export default function Moderacion() {
           ))}
         </div>
       </div>
-    </main>
+    </Contenedor>
   )
 }

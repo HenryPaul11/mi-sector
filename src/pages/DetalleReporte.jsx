@@ -1,158 +1,83 @@
-import Icono from '../components/Icono'
-import { useState, useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import InsigniaEstado from '../components/InsigniaEstado'
 import HistorialEstados from '../components/HistorialEstados'
+import Contenedor from '../components/Contenedor'
+import Modal from '../components/Modal'
 import { reportesService } from '../services/reportesService'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 import { CATEGORIAS, ESTADOS, ZONAS } from '../data/reportes'
 import styles from './DetalleReporte.module.css'
 
 export default function DetalleReporte() {
   const { id } = useParams()
   const { usuario, puede } = useAuth()
-  const [reporte, setReporte] = useState(null)
-  const [historial, setHistorial] = useState([])
-  const [noEncontrado, setNoEncontrado] = useState(false)
+  const location = useLocation()
+  const [, recargar] = useState(0)
   const [imgActiva, setImgActiva] = useState(null)
+  const [error, setError] = useState('')
+  const reporte = reportesService.obtenerPorId(id, usuario)
 
-  const recargar = () => {
-    const r = reportesService.obtenerPorId(id)
-    if (r) {
-      setReporte(r)
-      setHistorial(reportesService.historial(id))
-    } else {
-      setNoEncontrado(true)
-    }
+  const ejecutar = (accion) => {
+    try { accion(); recargar((n) => n + 1); setError('') }
+    catch (err) { setError(err.message) }
   }
 
-  useEffect(() => { recargar() }, [id])
+  if (!reporte) return <Contenedor titulo="Reporte no encontrado">
+    <p>El reporte no existe o no está disponible para consulta.</p><Link to="/reportes">Volver a reportes</Link>
+  </Contenedor>
 
-  const handleValidar = () => {
-    reportesService.validar(id)
-    recargar()
-  }
+  const categoria = CATEGORIAS.find((c) => c.id === reporte.categoria)?.label || reporte.categoria
+  const zona = ZONAS.find((z) => z.id === reporte.zona)?.label || reporte.zona
+  const respaldado = reporte.respaldos?.some((v) => v.usuarioId === usuario?.id)
+  const propio = reporte.autorId === usuario?.id
 
-  const handleCambiarEstado = (nuevoEstado) => {
-    reportesService.cambiarEstado(id, nuevoEstado, usuario?.nombre)
-    recargar()
-  }
-
-  if (noEncontrado) {
-    return (
-      <main className={styles.page}>
-        <p className={styles.noEncontrado}>Reporte no encontrado.</p>
-        <Link to="/reportes" className={styles.volver}>← Volver a reportes</Link>
-      </main>
-    )
-  }
-
-  if (!reporte) return null
-
-  const categoriaLabel = CATEGORIAS.find((c) => c.id === reporte.categoria)?.label || reporte.categoria
-  const zonaLabel = ZONAS.find((z) => z.id === reporte.zona)?.label || reporte.zona
-
-  return (
-    <main className={styles.page}>
-      <Link to="/reportes" className={styles.volver}>← Volver a reportes</Link>
-
+  return <Contenedor titulo={reporte.titulo} acciones={<Link className="boton" to="/reportes">Volver a reportes</Link>}>
+    {location.state?.mensaje && <p role="status" className="mensajeExito">{location.state.mensaje}</p>}
+    {error && <p role="alert" className="mensajeError">{error}</p>}
+    <div className={styles.distribucion}>
       <article className={styles.card}>
-        <header className={styles.encabezado}>
-          <h1 className={styles.titulo}>{reporte.titulo}</h1>
-          <InsigniaEstado estado={reporte.estado} />
-        </header>
-
+        <div className={styles.encabezado}><InsigniaEstado estado={reporte.estado} />{reporte.oculto && <strong>Oculto para la consulta pública</strong>}</div>
+        {reporte.evidencias?.length > 0 ? <section aria-label="Evidencias fotográficas">
+          <button className={styles.fotoPrincipal} onClick={() => setImgActiva(reporte.evidencias[0])} aria-label="Ver evidencia 1">
+            <img src={reporte.evidencias[0]} alt={`Evidencia de ${reporte.titulo}`} />
+          </button>
+          {reporte.evidencias.length > 1 && <div className={styles.galeria}>{reporte.evidencias.slice(1).map((src, index) =>
+            <button key={src + index} className={styles.miniatura} onClick={() => setImgActiva(src)} aria-label={`Ver evidencia ${index + 2}`}><img src={src} alt={`Evidencia ${index + 2}`} /></button>)}</div>}
+        </section> : <div className={styles.sinEvidencia}><img src={`${import.meta.env.BASE_URL}sin-evidencia.svg`} alt="" /><p>Este reporte no tiene fotografías adjuntas.</p></div>}
+        <h2 className={styles.seccionTitulo}>Descripción del problema</h2>
         <p className={styles.descripcion}>{reporte.descripcion}</p>
-
         <dl className={styles.meta}>
-          <div><dt>Categoría</dt><dd>{categoriaLabel}</dd></div>
-          <div><dt>Zona</dt><dd>{zonaLabel}</dd></div>
+          <div><dt>Ubicación</dt><dd>{reporte.direccion || `Sector ${zona}`}</dd></div>
+          <div><dt>Zona</dt><dd>{zona}</dd></div>
+          <div><dt>Categoría</dt><dd>{categoria}</dd></div>
           <div><dt>Fecha</dt><dd>{reporte.fecha}</dd></div>
           <div><dt>Autor</dt><dd>{reporte.autor}</dd></div>
-          <div>
-            <dt>Validaciones</dt>
-            <dd className={styles.votos}><Icono nombre="validar" /> {reporte.validaciones}</dd>
-          </div>
+          <div><dt>Respaldos</dt><dd>{reporte.validaciones}</dd></div>
         </dl>
-
-        {/* RF02 - Galería de evidencias */}
-        {reporte.evidencias?.length > 0 && (
-          <>
-            <hr className={styles.separador} />
-            <section aria-label="Evidencias fotográficas">
-              <h2 className={styles.seccionTitulo}>Evidencias ({reporte.evidencias.length})</h2>
-              <div className={styles.galeria}>
-                {reporte.evidencias.map((src, i) => (
-                  <button
-                    key={i}
-                    className={styles.miniatura}
-                    onClick={() => setImgActiva(src)}
-                    aria-label={`Ver evidencia ${i + 1}`}
-                  >
-                    <img src={src} alt={`Evidencia ${i + 1}`} />
-                  </button>
-                ))}
-              </div>
-            </section>
-          </>
-        )}
-
-        <hr className={styles.separador} />
-
-        {/* RF06 - Validar (ciudadano, gestor, admin) */}
-        {puede('validar_reporte') && (
-          <div className={styles.accionValidar}>
-            <button className={styles.btnValidar} onClick={handleValidar}>
-              <Icono nombre="validar" /> Validar este reporte
-            </button>
-            <span className={styles.validacionConteo}>
-              {reporte.validaciones} persona{reporte.validaciones !== 1 ? 's' : ''} lo validaron
-            </span>
-          </div>
-        )}
-
-        {/* RF08 - Cambiar estado (gestor, admin) */}
-        {puede('cambiar_estado') && (
-          <>
-            <hr className={styles.separador} />
-            <div className={styles.accionesEstado}>
-              <h2 className={styles.seccionTitulo}>Cambiar estado</h2>
-              <div className={styles.estadoGrid}>
-                {ESTADOS.map((e) => (
-                  <button
-                    key={e.id}
-                    className={reporte.estado === e.id ? styles.btnEstadoActivo : styles.btnEstado}
-                    onClick={() => handleCambiarEstado(e.id)}
-                    aria-pressed={reporte.estado === e.id}
-                  >
-                    {e.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </>
-        )}
-
-        {/* RF09 - Historial de estados */}
-        <hr className={styles.separador} />
+        {puede('validar_reporte') && <div className="acciones">
+          <button className="botonPrincipal" disabled={propio || respaldado || reporte.oculto}
+            onClick={() => ejecutar(() => reportesService.validar(id, usuario))}>
+            {propio ? 'Este es tu reporte' : respaldado ? 'Ya respaldaste este reporte' : 'Validar este reporte'}
+          </button><span>{reporte.validaciones} respaldos de la comunidad</span>
+        </div>}
+      </article>
+      <aside className={styles.card}>
+        {puede('cambiar_estado') && <section>
+          <h2 className={styles.seccionTitulo}>Cambiar estado</h2>
+          <div className={styles.estadoGrid}>{ESTADOS.map((estado) =>
+            <button key={estado.id} className={reporte.estado === estado.id ? styles.btnEstadoActivo : styles.btnEstado}
+              disabled={reporte.estado === estado.id} aria-pressed={reporte.estado === estado.id}
+              onClick={() => ejecutar(() => reportesService.cambiarEstado(id, estado.id, usuario))}>{estado.label}</button>)}</div>
+        </section>}
         <section aria-label="Historial de estados">
           <h2 className={styles.seccionTitulo}>Historial de estados</h2>
-          <HistorialEstados historial={historial} />
+          <HistorialEstados historial={reportesService.historial(id)} />
         </section>
-      </article>
-
-      {/* Lightbox para imagen ampliada */}
-      {imgActiva && (
-        <div
-          className={styles.lightbox}
-          role="dialog"
-          aria-label="Imagen ampliada"
-          onClick={() => setImgActiva(null)}
-        >
-          <button className={styles.cerrarLightbox} onClick={() => setImgActiva(null)} aria-label="Cerrar">×</button>
-          <img src={imgActiva} alt="Evidencia ampliada" onClick={(e) => e.stopPropagation()} />
-        </div>
-      )}
-    </main>
-  )
+      </aside>
+    </div>
+    {imgActiva && <Modal titulo="Imagen ampliada" amplio onCerrar={() => setImgActiva(null)}>
+      <img className={styles.imagenAmpliada} src={imgActiva} alt="Evidencia ampliada" />
+    </Modal>}
+  </Contenedor>
 }

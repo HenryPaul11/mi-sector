@@ -1,15 +1,9 @@
 import Icono from '../components/Icono'
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 import styles from './Login.module.css'
-
-const ROL_COLORES = {
-  ciudadano: '#6366f1',
-  moderador: '#f59e0b',
-  gestor:    '#3b82f6',
-  admin:     '#ef4444',
-}
+import { ROLES } from '../data/roles'
 
 const CUENTAS_DEMO = [
   { email: 'ciudadano@misector.com', rol: 'ciudadano' },
@@ -43,7 +37,7 @@ export default function Login() {
   }
 
   return (
-    <main className={styles.page}>
+    <main id="contenido-principal" className={styles.page}>
       <div className={styles.card}>
         <div className={styles.logo} aria-hidden="true"><Icono nombre="ubicacion" /></div>
         <h1 className={styles.titulo}>MiSector</h1>
@@ -97,12 +91,13 @@ export default function Login() {
               <button
                 type="button"
                 className={styles.rolBadge}
-                style={{ background: ROL_COLORES[c.rol], border: 'none', cursor: 'pointer' }}
+                style={{ background: ROLES[c.rol].color, border: 'none', cursor: 'pointer' }}
                 onClick={() => usarCuenta(c.email)}
                 aria-label={`Usar cuenta ${c.rol}`}
               >
                 {c.rol}
               </button>
+              <small>{ROLES[c.rol].descripcion}</small>
             </div>
           ))}
         </div>

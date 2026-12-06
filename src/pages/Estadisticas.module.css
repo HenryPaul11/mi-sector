@@ -1,137 +1,16 @@
-.page {
-  max-width: 760px;
-  margin: 2rem auto;
-  padding: 0 1.25rem;
-}
-
-.titulo {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #1e293b;
-  margin: 0 0 0.3rem;
-}
-
-.sub {
-  font-size: 0.875rem;
-  color: #64748b;
-  margin: 0 0 1.5rem;
-}
-
-.tarjetaTotal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #1e3a5f;
-  color: #fff;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.numTotal {
-  font-size: 3rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.labelTotal {
-  font-size: 0.9rem;
-  color: #cbd5e1;
-  margin-top: 0.3rem;
-}
-
-.seccion {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 1.25rem;
-  margin-bottom: 1.25rem;
-}
-
-.seccionTitulo {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #1e293b;
-  margin: 0 0 1rem;
-}
-
-/* Círculos de estado */
-.donutGrid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  justify-content: flex-start;
-}
-
-.estadoItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.estadoCirculo {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.estadoNum {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #fff;
-}
-
-.estadoLabel {
-  font-size: 0.72rem;
-  color: #64748b;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* Barras */
-.barras {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.barraFila {
-  display: grid;
-  grid-template-columns: 130px 1fr 30px;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.barraLabel {
-  font-size: 0.82rem;
-  color: #475569;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.barraTrack {
-  height: 10px;
-  background: #f1f5f9;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.barraRelleno {
-  height: 100%;
-  background: #1e3a5f;
-  border-radius: 999px;
-  transition: width 0.4s ease;
-  min-width: 2px;
-}
-
-.barraNum {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #334155;
-  text-align: right;
-}
+.tarjetaTotal { display: flex; align-items: center; gap: 14px; padding: 18px; color: white; background: #173a58; border-radius: 12px; margin-bottom: 16px; }
+.numTotal { font-size: 2rem; line-height: 1; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 16px; }
+.seccion { min-width: 0; padding: 18px; border: 1px solid #d9e2ea; border-radius: 12px; background: white; }
+.seccionTitulo { margin: 0 0 18px; font-size: 1rem; color: #173a58; }
+.donutGrid { display: flex; flex-wrap: wrap; gap: 18px; }
+.estadoItem { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.estadoCirculo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; }
+.estadoNum { font-size: 1.15rem; color: white; }
+.estadoLabel { color: #475569; font-size: .75rem; text-align: center; }
+.barras { display: flex; flex-direction: column; gap: 16px; }
+.barraFila { display: grid; grid-template-columns: minmax(100px, 130px) 1fr 24px; gap: 10px; align-items: center; }
+.barraLabel { font-size: .8rem; color: #475569; }
+.barraTrack { height: 10px; background: #e8eef3; border-radius: 10px; overflow: hidden; }
+.barraRelleno { background: #173a58; height: 100%; }
+.barraNum { text-align: right; font-size: .8rem; font-weight: 600; color: #173a58; }

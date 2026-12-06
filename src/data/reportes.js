@@ -10,10 +10,10 @@ export const CATEGORIAS = [
 
 export const ESTADOS = [
   { id: 'recibido',    label: 'Recibido',    color: '#6366f1' },
-  { id: 'en_revision', label: 'En revisión', color: '#f59e0b' },
-  { id: 'en_atencion', label: 'En atención', color: '#3b82f6' },
-  { id: 'resuelto',    label: 'Resuelto',    color: '#22c55e' },
-  { id: 'rechazado',   label: 'Rechazado',   color: '#ef4444' },
+  { id: 'en_revision', label: 'En revisión', color: '#92400e' },
+  { id: 'en_atencion', label: 'En atención', color: '#1d4ed8' },
+  { id: 'resuelto',    label: 'Resuelto',    color: '#166534' },
+  { id: 'rechazado',   label: 'Rechazado',   color: '#b91c1c' },
 ]
 
 export const ZONAS = [
@@ -123,36 +123,53 @@ let reportesData = [
   },
 ]
 
-// ── REPORTES ──────────────────────────────────────────────
-export const getReportes = () => reportesData.filter((r) => !r.oculto)
+const direcciones = ['Av. Quito, frente al parque', 'Calle Ibarra, sector norte', 'Esquina de la calle 29 de Mayo', 'Calle Latacunga, tubería principal', 'Intersección de calles principales, sector oeste', 'Frente al mercado municipal']
+reportesData = reportesData.map((reporte, index) => ({ ...reporte, autorId: index === 0 ? 1 : index + 4, direccion: direcciones[index], respaldos: [] }))
+// Todo reporte incluye la entrada de recepción, también en los datos de prueba.
+for (const reporte of reportesData) {
+  if (!historialData.some((evento) => evento.reporteId === reporte.id)) {
+    historialData.push({ id: historialData.length + 1, reporteId: reporte.id, estado: 'recibido', fecha: `${reporte.fecha}T12:00:00-05:00`, responsable: reporte.autor })
+  }
+}
+let reporteNextId = Math.max(...reportesData.map((reporte) => reporte.id)) + 1
 
-export const getTodosReportes = () => [...reportesData]
+// ── REPORTES ──────────────────────────────────────────────
+const copiarReporte = (reporte) => reporte ? { ...reporte, evidencias: [...reporte.evidencias], respaldos: reporte.respaldos.map((voto) => ({ ...voto })) } : null
+
+export const getReportes = () => reportesData.filter((r) => !r.oculto).map(copiarReporte)
+
+export const getTodosReportes = () => reportesData.map(copiarReporte)
 
 export const getReporteById = (id) =>
-  reportesData.find((r) => r.id === Number(id)) || null
+  copiarReporte(reportesData.find((r) => r.id === Number(id)))
 
 export const agregarReporte = (nuevoReporte) => {
-  const id = reportesData.length > 0 ? Math.max(...reportesData.map((r) => r.id)) + 1 : 1
+  const id = reporteNextId++
   const reporte = {
     ...nuevoReporte,
     id,
     estado: 'recibido',
     validaciones: 0,
-    fecha: new Date().toISOString().split('T')[0],
+    respaldos: [],
+    fecha: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()),
     oculto: false,
     evidencias: nuevoReporte.evidencias || [],
   }
   reportesData = [reporte, ...reportesData]
   // Registrar historial
   _agregarHistorial(id, 'recibido', reporte.autor || 'Sistema')
-  return reporte
+  return copiarReporte(reporte)
 }
 
 export const actualizarEstado = (id, nuevoEstado, responsable) => {
+  if (!getReporteById(id)) throw new Error('Reporte no encontrado.')
+  if (!ESTADOS.some((estado) => estado.id === nuevoEstado)) throw new Error('Estado no válido.')
+  if (!responsable?.id || responsable.rol !== 'gestor') throw new Error('Se requiere un gestor responsable.')
+  if (getReporteById(id).estado === nuevoEstado) return
   reportesData = reportesData.map((r) =>
     r.id === Number(id) ? { ...r, estado: nuevoEstado } : r
   )
-  _agregarHistorial(Number(id), nuevoEstado, responsable || 'Sistema')
+  _agregarHistorial(Number(id), nuevoEstado, responsable.nombre)
 }
 
 // Registro de moderación del prototipo en memoria, igual que los reportes.
@@ -162,7 +179,7 @@ let auditoriaNextId = 1
 export const getAuditoria = () => auditoriaData.slice().reverse().map((evento) => ({ ...evento }))
 
 const cambiarVisibilidad = (id, oculto, responsable) => {
-  if (!responsable?.id || !responsable.nombre || !['moderador', 'admin'].includes(responsable.rol)) {
+  if (!responsable?.id || !responsable.nombre || responsable.rol !== 'moderador') {
     throw new Error('Se requiere un responsable con permisos de moderación.')
   }
   const reporte = getReporteById(id)
@@ -188,9 +205,14 @@ const cambiarVisibilidad = (id, oculto, responsable) => {
 export const ocultarReporte = (id, responsable) => cambiarVisibilidad(id, true, responsable)
 export const mostrarReporte = (id, responsable) => cambiarVisibilidad(id, false, responsable)
 
-export const validarReporte = (id) => {
+export const validarReporte = (id, usuario) => {
+  const reporte = getReporteById(id)
+  if (!reporte || reporte.oculto) throw new Error('Reporte no encontrado.')
+  if (!usuario?.id || usuario.rol !== 'ciudadano') throw new Error('Solo un ciudadano puede respaldar reportes.')
+  if (reporte.autorId === usuario.id) throw new Error('No puedes respaldar tu propio reporte.')
+  if (reporte.respaldos.some((voto) => voto.usuarioId === usuario.id)) return
   reportesData = reportesData.map((r) =>
-    r.id === Number(id) ? { ...r, validaciones: r.validaciones + 1 } : r
+    r.id === Number(id) ? { ...r, validaciones: r.validaciones + 1, respaldos: [...r.respaldos, { usuarioId: usuario.id, fecha: new Date().toISOString() }] } : r
   )
 }
 
@@ -211,7 +233,7 @@ export const filtrarReportes = ({ categoria, estado, zona, busqueda }) => {
         return false
     }
     return true
-  })
+  }).map(copiarReporte)
 }
 
 // ── HISTORIAL ─────────────────────────────────────────────
@@ -224,7 +246,7 @@ const _agregarHistorial = (reporteId, estado, responsable) => {
       id: _historialNextId++,
       reporteId,
       estado,
-      fecha: new Date().toISOString().split('T')[0],
+      fecha: new Date().toISOString(),
       responsable,
     },
   ]
@@ -233,7 +255,8 @@ const _agregarHistorial = (reporteId, estado, responsable) => {
 export const getHistorial = (reporteId) =>
   historialData
     .filter((h) => h.reporteId === Number(reporteId))
-    .sort((a, b) => new Date(b.fecha) - new Date(a.fecha))
+    .sort((a, b) => new Date(b.fecha) - new Date(a.fecha) || b.id - a.id)
+    .map((evento) => ({ ...evento }))
 
 // ── ESTADÍSTICAS ──────────────────────────────────────────
 export const getEstadisticas = () => {
