@@ -1,0 +1,5 @@
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0.85rem 1.75rem; border: 1.5px solid #1e3a5f; border-radius: 9px; font-size: clamp(1rem, 1.5vw, 1.3rem); font-weight: 700; text-decoration: none; transition: background 0.15s; }
+.primario { background: #1e3a5f; color: #fff; }
+.primario:hover { background: #2d5d99; }
+.secundario { background: transparent; color: #1e3a5f; }
+.secundario:hover { background: #dbeafe; }

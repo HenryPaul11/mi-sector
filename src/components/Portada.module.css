@@ -1,0 +1,18 @@
+.portada { display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 2rem; align-items: center; padding-bottom: 2rem; }
+.contenido { padding: 1.5rem 0; }
+.titulo { margin: 0; font-size: clamp(2.3rem, 4.2vw, 4rem); line-height: 1.1; letter-spacing: -0.04em; font-weight: 800; color: #1e3a5f; }
+.descripcion { font-size: clamp(1.1rem, 1.85vw, 1.65rem); line-height: 1.4; color: #475569; margin: 1.5rem 0 2.75rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
+.acciones > a { flex: 1; white-space: nowrap; }
+.imagen { width: 100%; height: 100%; min-height: 420px; max-height: 560px; object-fit: cover; border-radius: 20px; }
+@media (max-width: 900px) {
+  .portada { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .acciones { gap: 0.75rem; }
+  .descripcion { margin-bottom: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .portada { grid-template-columns: 1fr; gap: 1.25rem; }
+  .contenido { padding: 0.5rem 0 0; }
+  .titulo { font-size: clamp(2rem, 8vw, 3rem); }
+  .imagen { min-height: 0; height: auto; aspect-ratio: 3 / 2; border-radius: 14px; }
+}

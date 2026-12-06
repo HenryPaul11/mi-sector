@@ -1,0 +1,93 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.preview {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid #e2e8f0;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quitar {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agregar {
+  width: 90px;
+  height: 90px;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 600;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.agregar:hover {
+  border-color: #1e3a5f;
+  background: #f1f5f9;
+}
+
+.agregar span:first-child {
+  font-size: 1.3rem;
+}
+
+.conteo {
+  font-size: 0.65rem;
+  color: #94a3b8;
+}
+
+.inputOculto {
+  display: none;
+}
+
+.error {
+  font-size: 0.78rem;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.ayuda {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+}
