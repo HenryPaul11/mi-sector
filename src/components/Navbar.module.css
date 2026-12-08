@@ -1,0 +1,120 @@
+.header {
+  background: #fff;
+  color: #1e3a5f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem clamp(1.25rem, 3vw, 3rem);
+  min-height: 76px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.logo { font-size: 2rem; }
+
+.title {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.15rem;
+  flex-wrap: wrap;
+}
+
+.link, .linkActive {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.15s;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.link:hover { background: #f1f5f9; color: #1e3a5f; }
+.linkActive { border-bottom-color: #1e3a5f; color: #1e3a5f; }
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.rolBadge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.nombreUsuario {
+  font-size: 0.82rem;
+  color: #475569;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.btnLogout {
+  padding: 0.3rem 0.7rem;
+  background: #f1f5f9;
+  color: #1e3a5f;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btnLogout:hover { background: #dbeafe; }
+
+.btnLoginNav {
+  padding: 0.6rem 1.25rem;
+  background: transparent;
+  color: #1e3a5f;
+  border: 1.5px solid #1e3a5f;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.btnLoginNav:hover { background: #dbeafe; }
+
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    padding: 0.6rem 1rem;
+  }
+  .nombreUsuario { display: none; }
+  .header nav { order: 3; width: 100%; }
+  .navList { justify-content: center; }
+  .link, .linkActive { font-size: 0.875rem; padding: 0.5rem; }
+}

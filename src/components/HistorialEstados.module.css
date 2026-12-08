@@ -1,0 +1,89 @@
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.item:last-child {
+  padding-bottom: 0;
+}
+
+.item:not(:last-child) .linea::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 22px;
+  bottom: 0;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.linea {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.vacio {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.notaGestor {
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8fafc;
+  border-left: 2px solid #cbd5e1;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.notaFila {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.notaEtiqueta {
+  font-weight: 700;
+  color: #334155;
+}
+
+.notaTexto {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: #334155;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}

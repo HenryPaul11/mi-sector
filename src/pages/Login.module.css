@@ -1,0 +1,278 @@
+/* ── Página ──────────────────────────────────────────────────── */
+.page {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Fondo animado ───────────────────────────────────────────── */
+.fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particula {
+  position: absolute;
+  color: rgba(30, 58, 95, 0.15);
+  animation: flotar linear infinite;
+  transform-origin: center;
+}
+
+@keyframes flotar {
+  0%   { transform: translateY(0px)   rotate(0deg)   scale(var(--s, 1)); opacity: 0.10; }
+  25%  { transform: translateY(-18px) rotate(8deg)   scale(var(--s, 1)); opacity: 0.22; }
+  50%  { transform: translateY(-8px)  rotate(-5deg)  scale(var(--s, 1)); opacity: 0.15; }
+  75%  { transform: translateY(-22px) rotate(6deg)   scale(var(--s, 1)); opacity: 0.25; }
+  100% { transform: translateY(0px)   rotate(0deg)   scale(var(--s, 1)); opacity: 0.10; }
+}
+
+/* ── Tarjeta ─────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 18px;
+  padding: 2.5rem 2.5rem 2rem;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255,255,255,0.08);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Logo ────────────────────────────────────────────────────── */
+.logoWrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3a5f, #2d5d99);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(30, 58, 95, 0.4);
+}
+
+.logoIcono {
+  font-size: 1.8rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.titulo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1e3a5f;
+  margin: 0 0 0.2rem;
+  letter-spacing: -0.5px;
+}
+
+.subtitulo {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin: 0 0 0.2rem;
+  font-weight: 500;
+}
+
+.indicacion {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin: 0 0 1.75rem;
+}
+
+/* ── Formulario ──────────────────────────────────────────────── */
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.input {
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  color: #1e293b;
+  background: #f8fafc;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #1e3a5f;
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+  background: #fff;
+}
+
+.btnLogin {
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #1e3a5f, #2d5d99);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+  margin-top: 0.3rem;
+  width: 100%;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 14px rgba(30, 58, 95, 0.35);
+}
+
+.btnLogin:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.45);
+}
+
+.btnLogin:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.errorMsg {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 7px;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-left: 3px solid #b91c1c;
+}
+
+/* ── Acceso rápido ───────────────────────────────────────────── */
+.cuentas {
+  width: 100%;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cuentasLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  text-align: center;
+  margin: 0 0 0.9rem;
+}
+
+.cuentasBtns {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.rolBadge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  letter-spacing: 0.2px;
+}
+
+.rolBadge:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 500px) {
+  .card {
+    padding: 2rem 1.5rem 1.5rem;
+    max-width: 100%;
+    border-radius: 14px;
+  }
+  .titulo { font-size: 1.5rem; }
+}
+
+/* ── Pestañas ─────────────────────────────────────────── */
+.pestañas {
+  display: flex;
+  width: 100%;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 1.25rem;
+}
+
+.pestaña {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pestaña:hover { color: #1e3a5f; }
+
+.pestañaActiva {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  background: #fff;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.indicacion {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0 0 0.5rem;
+  text-align: center;
+}

@@ -1,0 +1,6 @@
+.contenedor { width: 100%; max-width: 1680px; margin: 0 auto; padding: 24px; outline: none; }
+.encabezado { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.encabezado h1 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.85rem); color: #173a58; letter-spacing: -.025em; }
+.encabezado p { margin: 6px 0 0; color: #475569; max-width: 75ch; line-height: 1.5; }
+.acciones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 640px) { .contenedor { padding: 16px 12px; } }

@@ -1,0 +1,276 @@
+.page {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+.titulo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 0.3rem;
+}
+
+.sub {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0 0 1.25rem;
+}
+
+.conteos {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+.tabla {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.vacio {
+  padding: 2rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.thead {
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tr {
+  display: grid;
+  grid-template-columns: 50px 1fr 110px 80px 110px 85px 110px 180px;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tr:last-child { border-bottom: none; }
+
+.ocultoRow { background: #fff8f8; color: #94a3b8; }
+
+.tituloCell a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+.tituloCell a:hover { text-decoration: underline; }
+
+.badgeVisible {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: #dcfce7;
+  color: #15803d;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badgeOculto {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.btnOcultar, .btnMostrar {
+  padding: 0.3rem 0.7rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnOcultar { background: #fee2e2; color: #b91c1c; }
+.btnMostrar { background: #dcfce7; color: #15803d; }
+
+@media (max-width: 1000px) {
+  .thead { display: none; }
+  .tr {
+    grid-template-columns: 1fr 1fr;
+    padding: 0.75rem;
+  }
+  .tr > span::before {
+    content: attr(data-label) ': ';
+    font-weight: 700;
+    color: #94a3b8;
+    font-size: 0.72rem;
+  }
+}
+
+/* ── Fusión de duplicados ──────────────────────────────── */
+.fusionPanel {
+  background: #fffbeb;
+  border: 1.5px solid #fbbf24;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.fusionTitulo {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #92400e;
+  margin: 0;
+}
+.fusionReportes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+.fusionReporte {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.fusionReporte strong { color: #92400e; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4px; }
+.fusionReporte span  { color: #334155; font-size: 0.82rem; }
+.fusionFlecha { font-size: 1.2rem; color: #92400e; font-weight: 700; flex-shrink: 0; }
+.fusionVacio { color: #94a3b8 !important; font-style: italic; }
+.fusionNota {
+  font-size: 0.8rem;
+  color: #78350f;
+  background: #fef3c7;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin: 0;
+}
+.fusionError {
+  color: #b91c1c;
+  font-size: 0.82rem;
+  margin: 0;
+  font-weight: 500;
+}
+.fusionAcciones {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.fusionHint {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8fafc;
+  border-radius: 7px;
+  border: 1px dashed #cbd5e1;
+}
+.btnFusionar {
+  padding: 0.4rem 1rem;
+  background: #92400e;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btnFusionar:hover:not(:disabled) { background: #b45309; }
+.btnFusionar:disabled { opacity: 0.5; cursor: not-allowed; }
+.btnCancelarFusion {
+  padding: 0.4rem 1rem;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.btnSeleccionar {
+  padding: 0.25rem 0.65rem;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.btnSeleccionar:hover { background: #e2e8f0; }
+.btnSeleccionado {
+  padding: 0.25rem 0.65rem;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1.5px solid #fbbf24;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seleccionadaRow { background: #fffbeb; }
+
+/* ── Rechazo ───────────────────────────────────────────── */
+.btnRechazar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.btnRechazar:hover { background: #fee2e2; }
+
+.campoNota {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.campoNotaLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+}
+.textareaNota {
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  color: #1e293b;
+  resize: vertical;
+  min-height: 90px;
+  transition: border-color 0.15s;
+}
+.textareaNota:focus {
+  outline: none;
+  border-color: #1e3a5f;
+  box-shadow: 0 0 0 3px rgba(30,58,95,0.1);
+}
+

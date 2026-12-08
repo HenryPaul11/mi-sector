@@ -1,0 +1,24 @@
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.tarjeta { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.base { border-left: 3px solid #cbd5e1; }
+.cabecera { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: #fff; }
+.sistema { font-size: 0.7rem; color: #94a3b8; font-weight: 600; padding: 0.15rem 0.5rem; background: #f1f5f9; border-radius: 999px; }
+.desc { font-size: 0.82rem; color: #64748b; margin: 0; line-height: 1.5; }
+.permisos { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.permisoBadge { font-size: 0.7rem; padding: 0.15rem 0.5rem; background: #f1f5f9; color: #334155; border-radius: 999px; font-weight: 500; }
+.acciones { display: flex; gap: 0.5rem; margin-top: auto; }
+.btnEditar { padding: 0.3rem 0.75rem; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.btnEliminar { padding: 0.3rem 0.75rem; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem; margin-bottom: 1rem; }
+.campoLabel { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; font-weight: 600; color: #334155; }
+.input { padding: 0.55rem 0.75rem; border: 1.5px solid #cbd5e1; border-radius: 7px; font: inherit; font-size: 0.9rem; }
+.input:focus { outline: none; border-color: #1e3a5f; }
+.colorFila { display: flex; align-items: center; gap: 0.75rem; }
+.inputColor { width: 48px; height: 36px; padding: 2px; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+.permisosFieldset { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; margin: 0 0 1rem; }
+.permisosLeyenda { font-size: 0.875rem; font-weight: 700; color: #1e3a5f; padding: 0 0.5rem; }
+.grupoPermisos { margin-bottom: 0.75rem; }
+.grupoLabel { font-size: 0.72rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 0.4rem; }
+.checkGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.4rem; }
+.checkLabel { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #334155; cursor: pointer; }

@@ -1,0 +1,16 @@
+.tarjetaTotal { display: flex; align-items: center; gap: 14px; padding: 18px; color: white; background: #173a58; border-radius: 12px; margin-bottom: 16px; }
+.numTotal { font-size: 2rem; line-height: 1; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 16px; }
+.seccion { min-width: 0; padding: 18px; border: 1px solid #d9e2ea; border-radius: 12px; background: white; }
+.seccionTitulo { margin: 0 0 18px; font-size: 1rem; color: #173a58; }
+.donutGrid { display: flex; flex-wrap: wrap; gap: 18px; }
+.estadoItem { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.estadoCirculo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; }
+.estadoNum { font-size: 1.15rem; color: white; }
+.estadoLabel { color: #475569; font-size: .75rem; text-align: center; }
+.barras { display: flex; flex-direction: column; gap: 16px; }
+.barraFila { display: grid; grid-template-columns: minmax(100px, 130px) 1fr 24px; gap: 10px; align-items: center; }
+.barraLabel { font-size: .8rem; color: #475569; }
+.barraTrack { height: 10px; background: #e8eef3; border-radius: 10px; overflow: hidden; }
+.barraRelleno { background: #173a58; height: 100%; }
+.barraNum { text-align: right; font-size: .8rem; font-weight: 600; color: #173a58; }

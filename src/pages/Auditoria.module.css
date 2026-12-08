@@ -1,0 +1,13 @@
+.page { max-width: 1200px; margin: 2rem auto; padding: 0 1.25rem; }
+.page h1 { color: #1e3a5f; margin-bottom: 0.5rem; font-size: 1.7rem; }
+.descripcion { color: #64748b; line-height: 1.6; }
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+.filtros label { display: flex; flex-direction: column; gap: 0.5rem; flex: 1 1 240px; font-size: 0.9rem; font-weight: 600; }
+.filtros input, .filtros select { padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; color: #1e293b; min-width: 0; background: #fff; }
+.tablaContenedor { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tabla caption { text-align: left; padding: 1rem; color: #475569; }
+.tabla th { background: #f8fafc; color: #1e3a5f; text-align: left; }
+.tabla th, .tabla td { padding: 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; min-width: 140px; }
+.rol { display: block; margin-top: 0.3rem; color: #64748b; font-size: 0.8rem; }
+.vacio { padding: 2rem; text-align: center; background: #fff; border-radius: 10px; color: #64748b; }
