@@ -8,7 +8,9 @@
 .confirmacion h3 { margin-top: 0; }
 .formulario .contenido { padding: 14px 20px; }
 .formulario .contenido p:first-child { margin-top: 0; }
-.detalle { width: min(1160px, calc(100% - 32px)); background: #e8f0f6; border-color: #9eb8cc; }
+.detalle { width: min(840px, calc(100% - 32px)); background: #e8f0f6; border-color: #9eb8cc; }
+.detalle .contenido { padding: 14px 16px; }
+.detalle > .encabezado { padding: 10px 16px; }
 .detalle::backdrop { background: #082b46cc; backdrop-filter: blur(4px); }
 .detalle > .encabezado { background: #173a58; border-bottom: 0; }
 .detalle > .encabezado h2 { color: #fff; }
