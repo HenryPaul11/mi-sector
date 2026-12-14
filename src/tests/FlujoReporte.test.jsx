@@ -1,8 +1,10 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import App from '../App'
 import { reportesService } from '../services/reportesService'
+
+vi.mock('../components/MapaUbicacion', () => import('./mapaUbicacionMock'))
 
 afterEach(cleanup)
 

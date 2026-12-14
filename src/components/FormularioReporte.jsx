@@ -1,10 +1,10 @@
-import { useState } from 'react'
-import { CATEGORIAS, ZONAS } from '../data/reportes'
+import { useRef, useState } from 'react'
+import { CATEGORIAS } from '../data/reportes'
 import SubidaEvidencias from './SubidaEvidencias'
-import MapaZonas from './MapaZonas'
+import MapaUbicacion from './MapaUbicacion'
 import styles from './FormularioReporte.module.css'
 
-const VACÍO = { titulo: '', descripcion: '', categoria: '', zona: '', direccion: '', evidencias: [] }
+const VACÍO = { titulo: '', descripcion: '', categoria: '', zona: '', ubicacion: null, direccion: '', evidencias: [] }
 
 /**
  * FormularioReporte - RF01 + RF02
@@ -14,6 +14,21 @@ export default function FormularioReporte({ onSubmit, cargando, valoresIniciales
   const [form, setForm] = useState(() => ({ ...VACÍO, ...valoresIniciales }))
   const [errores, setErrores] = useState({})
   const [leyendo, setLeyendo] = useState(false)
+  const direccionAuto = useRef('')
+
+  const handleUbicacion = ({ zona, ubicacion, direccion }) => {
+    setForm((f) => {
+      const sig = { ...f, zona, ubicacion }
+      // Solo se autocompleta si el usuario no escribió su propia dirección
+      if (direccion && (!f.direccion || f.direccion === direccionAuto.current)) {
+        sig.direccion = direccion
+        direccionAuto.current = direccion
+      }
+      return sig
+    })
+    onCambios?.()
+    if (errores.zona) setErrores((e) => ({ ...e, zona: '' }))
+  }
 
   const validar = () => {
     const e = {}
@@ -24,7 +39,7 @@ export default function FormularioReporte({ onSubmit, cargando, valoresIniciales
     if (!form.categoria)
       e.categoria = 'Selecciona una categoría.'
     if (!form.zona)
-      e.zona = 'Selecciona una zona.'
+      e.zona = 'Marca la ubicación en el mapa o elige una zona.'
     return e
   }
 
@@ -99,20 +114,14 @@ export default function FormularioReporte({ onSubmit, cargando, valoresIniciales
           {errores.categoria && <span className={styles.error} role="alert">{errores.categoria}</span>}
         </div>
 
-        <div className={styles.campo}>
-          <label>
-            Zona <span aria-hidden="true" className={styles.requerido}>*</span>
-          </label>
-          <MapaZonas
-            zonaActiva={form.zona}
-            onChange={(zona) => {
-              setForm((f) => ({ ...f, zona }))
-              onCambios?.()
-              if (errores.zona) setErrores((e) => ({ ...e, zona: '' }))
-            }}
-          />
-          {errores.zona && <span className={styles.error} role="alert">{errores.zona}</span>}
-        </div>
+      </div>
+
+      <div className={`${styles.campo} ${styles.campoMapa}`}>
+        <label>
+          Ubicación en el mapa <span aria-hidden="true" className={styles.requerido}>*</span>
+        </label>
+        <MapaUbicacion zona={form.zona} ubicacion={form.ubicacion} onChange={handleUbicacion} />
+        {errores.zona && <span className={styles.error} role="alert">{errores.zona}</span>}
       </div>
 
       <div className={styles.campo}>
@@ -121,7 +130,7 @@ export default function FormularioReporte({ onSubmit, cargando, valoresIniciales
       </div>
 
       {/* RF02 - Evidencias */}
-      <div className={styles.campo}>
+      <div className={`${styles.campo} ${styles.campoEvidencias}`}>
         <label>Fotografías de evidencia</label>
         <SubidaEvidencias
           imagenes={form.evidencias}

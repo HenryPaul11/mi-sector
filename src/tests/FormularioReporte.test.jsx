@@ -3,6 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import FormularioReporte from '../components/FormularioReporte'
 
+vi.mock('../components/MapaUbicacion', () => import('./mapaUbicacionMock'))
+
 const renderForm = (onSubmit = vi.fn()) =>
   render(
     <MemoryRouter>
@@ -49,6 +51,7 @@ describe('FormularioReporte - validaciones', () => {
       descripcion: 'Descripción con más de diez chars.',
       categoria: 'baches',
       zona: 'norte',
+      ubicacion: { lat: -0.25, lng: -79.17 },
       direccion: '',
       evidencias: [],
     })
